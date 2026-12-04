@@ -1,0 +1,219 @@
+.scene-lens[hidden] {
+  display: none;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--dim);
+  background: transparent;
+  color: var(--soft);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.sound-toggle:hover,
+.sound-toggle[aria-pressed="true"] {
+  border-color: currentColor;
+  color: var(--accent);
+}
+.sound-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 1rem;
+}
+.sound-icon i {
+  width: 2px;
+  height: 50%;
+  background: currentColor;
+}
+.sound-icon i:nth-child(2) {
+  height: 90%;
+}
+.sound-toggle[aria-pressed="false"] .sound-icon::after {
+  position: absolute;
+  inset: 7px -3px auto;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 1px var(--night);
+  content: "";
+  transform: rotate(-46deg);
+}
+
+.flow-story .flow-copy {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  column-gap: clamp(24px, 7vw, 115px);
+  align-items: start;
+}
+.flow-copy > :is(.eyebrow, h2, p) {
+  grid-column: 1;
+}
+.flow-copy .flow-experiment {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.flow-story > .flow-body {
+  grid-column: 1 / -1;
+  --dam-gutter: clamp(14px, 2.5vw, 35px);
+}
+.flow-story .flow-panel {
+  padding: 0;
+  background: var(--night);
+}
+.flow-panel .flow-visual {
+  position: relative;
+  isolation: isolate;
+  border: none;
+  background: #242c2d;
+  color: var(--paper);
+}
+.flow-visual .dam-image,
+.flow-visual::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flow-visual .dam-image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 42%;
+  filter: contrast(1.13) saturate(1.22) brightness(1.14);
+}
+.flow-visual::before {
+  z-index: -1;
+  background:
+    linear-gradient(
+      0deg,
+      #101110 0%,
+      #101110ba 21%,
+      #1011102b 51%,
+      transparent 63%
+    ),
+    linear-gradient(180deg, #101110ea 0%, #1011108d 21%, transparent 46%);
+  content: "";
+}
+.flow-panel .flow-visual .canvas {
+  height: clamp(355px, 41vw, 575px);
+}
+.flow-visual .flow-result {
+  position: absolute;
+  inset: var(--dam-gutter) var(--dam-gutter) auto;
+  align-items: flex-start;
+  margin: 0;
+  pointer-events: none;
+}
+.flow-visual .flow-result .eyebrow {
+  color: var(--accent);
+}
+.flow-visual .flow-result span {
+  color: var(--paper);
+}
+.flow-visual .flow-result strong {
+  color: var(--paper);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+}
+.flow-visual .flow-gap b {
+  color: var(--paper);
+}
+.dam-caption {
+  position: absolute;
+  inset: auto auto 9px var(--dam-gutter);
+  color: var(--soft);
+  font-size: 0.75rem;
+}
+.dam-point {
+  position: absolute;
+  left: 51%;
+  top: 38.8%;
+  transform: translate(-20px, -82%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px 13px;
+  border: 1px solid var(--soft);
+  border-radius: 24px;
+  background: #101110e8;
+  color: var(--paper);
+  font: 0.76rem var(--mono);
+  cursor: pointer;
+}
+.dam-point span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px #dfef3955;
+}
+.dam-point[aria-pressed="true"],
+.dam-point:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.dam-point[aria-pressed="true"] span {
+  background: var(--accent);
+}
+.dam-point:focus-visible {
+  outline-color: var(--accent);
+}
+.flow-panel .flow-legend {
+  margin-inline: var(--dam-gutter);
+}
+.flow-panel .flow-source-note {
+  margin: 14px var(--dam-gutter) 17px;
+}
+
+@media (max-width: 820px) {
+  .flow-story .flow-copy {
+    column-gap: 28px;
+  }
+  .flow-copy .flow-experiment {
+    padding-block-start: 0;
+  }
+}
+@media (max-width: 680px) {
+  .site-header .header-inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .site-header .brand {
+    grid-column: 1;
+  }
+  .site-header .source-nav {
+    grid-column: 2;
+  }
+  .site-header .sound-toggle {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .flow-story .flow-copy {
+    display: block;
+  }
+  .flow-copy .flow-experiment {
+    margin-top: 20px;
+    padding-block-start: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .flow-panel .flow-visual .canvas {
+    height: clamp(323px, 88vw, 412px);
+  }
+  .dam-point {
+    transform: translate(-20px, -20%);
+  }
+  .flow-panel .flow-legend {
+    gap: 3px 13px;
+  }
+  .flow-visual .flow-result span {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="es-EC">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101110" />
+    <meta
+      name="description"
+      content="14H: una experiencia interactiva sobre la crisis energética de Ecuador de 2024."
+    />
+    <title>14H — Ecuador a oscuras</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="experiencia.css" />
+    <link rel="stylesheet" href="capitulos.css?v=7" />
+    <link
+      rel="preload"
+      href="assets/fonts/space-grotesk.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script defer src="vendor/p5.min.js"></script>
+    <script defer src="data/fallback.js"></script>
+    <script defer src="sketches.js?v=9"></script>
+    <script defer src="app.js?v=9"></script>
+    <script defer src="experiencia.js?v=9"></script>
+    <script defer src="capitulos.js?v=7"></script>
+  </head>
+  <body>
+    <div
+      class="intro"
+      id="intro"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Presentación de 14H"
+    >
+      <div class="intro-inner">
+        <p class="intro-kicker mono">ECUADOR / 2024</p>
+        <div class="intro-mark" aria-label="14H">14H<span>.</span></div>
+        <div class="intro-meter" aria-hidden="true"><span></span></div>
+        <p class="intro-sub">Ecuador a oscuras.</p>
+        <p class="intro-caption mono">
+          Una experiencia sobre la crisis energética
+        </p>
+      </div>
+      <button class="intro-skip mono" id="intro-skip" type="button">
+        Saltar intro
+      </button>
+    </div>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#impacto" class="brand" aria-label="14H, inicio"
+          >14H<span>.</span></a
+        ><span class="edition mono">ECUADOR / 2024</span>
+        <nav aria-label="Capítulos">
+          <a href="#impacto" data-route="impacto">Sentir</a
+          ><a href="#analisis" data-route="analisis">Entender</a
+          ><a href="#futuro" data-route="futuro">Actuar</a>
+        </nav>
+        <a class="source-nav mono" href="#fuentes" data-sources>Fuentes</a>
+        <button
+          class="sound-toggle mono"
+          id="sonido"
+          type="button"
+          aria-label="Sonido del recorrido"
+          aria-pressed="false"
+          hidden
+        >
+          <span class="sound-icon" aria-hidden="true"
+            ><i></i><i></i><i></i
+          ></span>
+          Sonido
+        </button>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <section class="view dark" id="impacto" aria-labelledby="titulo-impacto">
+        <div class="chapter-track" id="recorrido">
+          <div class="chapter-scene opening">
+            <div class="chapter-frames">
+              <img
+                class="chapter-scene-image"
+                src="assets/recorrido/barrio.webp"
+                data-scene="barrio"
+                width="2048"
+                height="1143"
+                fetchpriority="high"
+                alt="Recreación de una calle en penumbra, con unas pocas ventanas iluminadas."
+              />
+              <video class="chapter-film" data-src="assets/recorrido/barrio.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+            </div>
+            <div class="wrap section-intro">
+              <p class="eyebrow">ECUADOR / 2024</p>
+              <p class="opening-mark" aria-hidden="true">14H<span>.</span></p>
+              <h1 id="titulo-impacto" tabindex="-1">Ecuador<br />a oscuras.</h1>
+              <p class="lead">
+                En 2024, hubo cortes programados de hasta 14&nbsp;horas al día.
+                Sigue el camino de la electricidad desde una casa que se apaga.
+              </p>
+              <a class="cta chapter-exit" href="#impacto-datos"
+                >Explorar los cortes <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <span class="chapter-scene-credit mono">RECREACIÓN 3D</span>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="hero impact-hero" id="impacto-datos">
+            <div class="hero-copy">
+              <p class="eyebrow">SENTIR / LOS CORTES</p>
+              <h2 class="impact-data-title" tabindex="-1">
+                Hasta 14&nbsp;horas sin luz.
+              </h2>
+              <p class="lead">
+                Preparar el desayuno, estudiar o cerrar un negocio pasó a
+                depender de cuándo volviera la electricidad. Explora cómo
+                cambiaron los cortes a lo largo de 2024.
+              </p>
+            </div>
+            <div class="viz-block">
+              <div class="visual">
+                <div class="viz-head mono">
+                  <span>01 / UNA CIUDAD QUE SE APAGA</span
+                  ><span class="accent" id="viz-date">25 OCT 2024</span>
+                </div>
+                <div
+                  class="canvas"
+                  id="impact-canvas"
+                  tabindex="0"
+                  role="group"
+                  aria-label="Ciudad simbólica de 24 edificios"
+                  aria-describedby="impact-keyboard"
+                ></div>
+                <div class="viz-foot mono">
+                  <span id="impact-off">14&nbsp;H SIN SERVICIO</span
+                  ><span class="accent" id="impact-on"
+                    >10&nbsp;H CON SERVICIO</span
+                  >
+                </div>
+                <p id="impact-keyboard" class="sr-only">
+                  Usa las flechas izquierda y derecha para explorar las 24
+                  unidades de tiempo. Con el sonido activado, pulsa Intro o
+                  Espacio para escuchar el edificio seleccionado.
+                </p>
+                <div
+                  id="impact-tip"
+                  class="tooltip"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
+              </div>
+              <p class="caption">Activa Sonido y toca una ventana.</p>
+            </div>
+          </div>
+          <section class="day-summary" aria-label="Proporción del día">
+            <p class="eyebrow">UN DÍA EN EL HITO SELECCIONADO</p>
+            <div id="daybar" class="daybar" aria-hidden="true"></div>
+            <div class="split mono small">
+              <span id="day-off">14&nbsp;h sin servicio</span
+              ><span id="day-on" class="accent">10&nbsp;h con servicio</span>
+            </div>
+          </section>
+          <section class="timeline">
+            <div class="split heading-row">
+              <div>
+                <p class="eyebrow accent">01 / EXPLORA LA CRONOLOGÍA</p>
+                <h2 id="event-title">25 octubre 2024 · Hasta 14&nbsp;h</h2>
+              </div>
+              <div class="metric">
+                <span id="day-percent">58,3%</span
+                ><small>DE 24&nbsp;HORAS</small>
+              </div>
+            </div>
+            <label class="sr-only" for="timeline">Hito histórico de 2024</label
+            ><input
+              type="range"
+              id="timeline"
+              min="0"
+              max="5"
+              step="1"
+              value="3"
+            />
+            <div class="ticks mono">
+              <span>ABR</span><span>23 SEP</span><span>10 OCT</span
+              ><span>25 OCT</span><span>NOV</span><span>20 DIC</span>
+            </div>
+            <p id="event-note" class="description" aria-live="polite"></p>
+            <p class="caption">
+              <a
+                id="event-source"
+                href="#fuentes"
+                target="_blank"
+                rel="noopener"
+                >Fuente del hito</a
+              >
+            </p>
+          </section>
+          <section
+            class="editorial-photo photo-quito"
+            aria-labelledby="photo-title-1"
+          >
+            <figure class="photo-figure">
+              <div class="photo-media">
+                <div class="photo-fallback" aria-hidden="true">
+                  <span class="mono">ARCHIVO VISUAL / 01</span
+                  ><strong>Quito, 2018</strong
+                  ><span class="mono">Consulta el original en el enlace</span>
+                </div>
+                <img
+                  class="documentary-image"
+                  src="assets/images/quito.webp"
+                  alt="Una iglesia y los edificios de una plaza de Quito iluminados de noche."
+                  loading="lazy"
+                  decoding="async"
+                  width="1560"
+                  height="932"
+                />
+              </div>
+              <figcaption class="caption">
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Quito_At_Night.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  >Quito, 2018 · szeke</a
+                >
+                ·
+                <a
+                  href="https://creativecommons.org/licenses/by-sa/2.0/"
+                  target="_blank"
+                  rel="noopener"
+                  >CC BY-SA 2.0</a
+                >
+              </figcaption>
+            </figure>
+            <div class="photo-copy">
+              <p class="eyebrow">LA VIDA COTIDIANA</p>
+              <h2 id="photo-title-1" tabindex="-1">
+                La luz que damos por sentada.
+              </h2>
+              <p>
+                Una cena en familia, una tarea pendiente, un negocio que debe
+                cerrar. La electricidad está presente en esos pequeños momentos.
+                Cuando falta, cambia el ritmo de la vida cotidiana.
+              </p>
+              <a
+                class="photo-source mono"
+                href="https://commons.wikimedia.org/wiki/File:Quito_At_Night.jpg"
+                target="_blank"
+                rel="noopener"
+                >Ver fotografía original</a
+              >
+            </div>
+          </section>
+        </div>
+        <div class="closing dark">
+          <div class="wrap">
+            <p class="eyebrow">DEL BARRIO AL EMBALSE</p>
+            <h2>¿Cómo llegamos hasta aquí?</h2>
+            <p>
+              Para entender por qué se apagaban las casas, sigamos la
+              electricidad hasta el embalse.
+            </p>
+            <a class="cta" href="#analisis"
+              >Seguir al embalse <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section
+        class="view dark"
+        id="analisis"
+        aria-labelledby="titulo-analisis"
+      >
+        <div class="chapter-track">
+          <div class="chapter-scene">
+            <div class="chapter-frames" aria-hidden="true">
+              <img
+                class="chapter-scene-image"
+                src="assets/recorrido/embalse.webp"
+                data-scene="embalse"
+                width="2048"
+                height="1143"
+                alt=""
+                loading="lazy"
+              />
+              <video class="chapter-film" data-src="assets/recorrido/embalse.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+            </div>
+            <div class="wrap section-intro">
+              <p class="eyebrow">EN EL EMBALSE</p>
+              <h2 id="titulo-analisis" tabindex="-1">
+                Detrás de la oscuridad.
+              </h2>
+              <p class="lead">
+                Una luz encendida empieza mucho antes de llegar a casa. En 2024,
+                la sequía reveló la fragilidad de un sistema que depende en gran
+                medida del agua.
+              </p>
+              <a class="cta chapter-exit" href="#represa"
+                >Explorar la represa <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <span class="chapter-scene-credit mono">RECREACIÓN 3D</span>
+          </div>
+        </div>
+        <div class="wrap">
+          <section class="dependency">
+            <div class="big-stat">64,9<span>%</span></div>
+            <div>
+              <p class="eyebrow">DEPENDENCIA HIDROELÉCTRICA / 2024</p>
+              <h2>
+                Del suministro neto contabilizado por CENACE provino de fuentes
+                hidroeléctricas.
+              </h2>
+              <div class="share-bar" aria-hidden="true"><span></span></div>
+              <p class="caption">CENACE, informe anual 2024 · p. 45</p>
+            </div>
+          </section>
+          <section class="flow-story" id="represa" aria-labelledby="flow-title">
+            <div class="flow-copy">
+              <p class="eyebrow">02 / DE DÓNDE VIENE LA LUZ</p>
+              <h2 id="flow-title" tabindex="-1">Dentro de la represa.</h2>
+              <p>
+                El agua mueve las turbinas. La energía de la represa se une a la
+                de otras fuentes antes de viajar por la red.
+              </p>
+              <div class="flow-experiment">
+                <div class="flow-control-label">
+                  <label for="flow-hydro">Disponibilidad hidroeléctrica</label
+                  ><output id="flow-hydro-value" for="flow-hydro">75%</output>
+                </div>
+                <input
+                  type="range"
+                  id="flow-hydro"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="75"
+                  aria-describedby="flow-help"
+                />
+                <div class="ticks mono">
+                  <span>0%</span><span>50%</span><span>100%</span>
+                </div>
+                <p id="flow-help" class="caption">
+                  Disponibilidad de generación frente a 2024.
+                </p>
+                <button type="button" class="flow-reset" id="flow-reset">
+                  Ver la referencia real de 2024
+                </button>
+              </div>
+            </div>
+            <div class="flow-body">
+              <div class="flow-panel">
+                <div class="visual flow-visual">
+                  <img
+                    class="dam-image"
+                    src="assets/recorrido/embalse.webp"
+                    alt=""
+                    width="2048"
+                    height="1143"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div
+                    class="canvas"
+                    id="flow-canvas"
+                    role="img"
+                    aria-label="Corrientes energéticas en un escenario hipotético."
+                  ></div>
+                  <div class="flow-result" aria-live="polite">
+                    <div>
+                      <p class="eyebrow" id="flow-mode">ESCENARIO HIPOTÉTICO</p>
+                      <strong id="flow-total">83,8%</strong
+                      ><span>del suministro de referencia</span>
+                    </div>
+                    <div class="flow-gap">
+                      <span>Por cubrir</span><b id="flow-missing">16,2%</b>
+                    </div>
+                  </div>
+                  <span class="dam-caption mono">MODELO DIDÁCTICO</span>
+                  <button
+                    class="dam-point"
+                    type="button"
+                    data-flow-source="0"
+                    aria-label="Destacar el aporte de la represa"
+                    aria-pressed="false"
+                  >
+                    <span aria-hidden="true"></span>Turbinas
+                  </button>
+                </div>
+                <div
+                  class="flow-legend"
+                  aria-label="Selecciona una fuente para destacar su corriente"
+                >
+                  <button
+                    type="button"
+                    data-flow-source="0"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i><span>Hidroeléctrica</span
+                    ><strong id="flow-share-0">48,65%</strong></button
+                  ><button
+                    type="button"
+                    data-flow-source="1"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i><span>Termoeléctrica</span
+                    ><strong id="flow-share-1">21,53%</strong></button
+                  ><button
+                    type="button"
+                    data-flow-source="2"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i><span>No convencional</span
+                    ><strong id="flow-share-2">9,49%</strong></button
+                  ><button
+                    type="button"
+                    data-flow-source="3"
+                    aria-pressed="false"
+                  >
+                    <i aria-hidden="true"></i><span>Importaciones</span
+                    ><strong id="flow-share-3">4,11%</strong>
+                  </button>
+                </div>
+                <p
+                  id="flow-source-note"
+                  class="flow-source-note"
+                  aria-live="polite"
+                >
+                  Elige una fuente para destacar su aporte.
+                </p>
+              </div>
+              <p class="caption">Aporte y déficit frente a 2024.</p>
+            </div>
+          </section>
+          <section
+            class="editorial-photo photo-mazar"
+            aria-labelledby="photo-title-2"
+          >
+            <figure class="photo-figure">
+              <div class="photo-media">
+                <div class="photo-fallback" aria-hidden="true">
+                  <span class="mono">ARCHIVO VISUAL / 02</span
+                  ><strong>Embalse de Mazar, 2018</strong
+                  ><span class="mono">Consulta el original en el enlace</span>
+                </div>
+                <img
+                  class="documentary-image"
+                  src="assets/images/mazar.webp"
+                  alt="Embalse de Mazar entre laderas del Austro ecuatoriano."
+                  loading="lazy"
+                  decoding="async"
+                  width="1037"
+                  height="636"
+                />
+              </div>
+              <figcaption class="caption">
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Embalse_Mazar.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  >Mazar, 2018 · Jfbeltranr</a
+                >
+                ·
+                <a
+                  href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank"
+                  rel="noopener"
+                  >CC BY-SA 4.0</a
+                >
+              </figcaption>
+            </figure>
+            <div class="photo-copy">
+              <p class="eyebrow">EL ORIGEN</p>
+              <h2 id="photo-title-2">Cuando el agua falta.</h2>
+              <p>
+                La hidroelectricidad depende de la disponibilidad de agua. El
+                embalse de Mazar forma parte del complejo hidroeléctrico Paute
+                Integral, en el Austro ecuatoriano.
+              </p>
+              <a
+                class="photo-source mono"
+                href="https://commons.wikimedia.org/wiki/File:Embalse_Mazar.jpg"
+                target="_blank"
+                rel="noopener"
+                >Ver fotografía original</a
+              >
+            </div>
+          </section>
+          <section class="explore">
+            <p class="eyebrow">03 / EL PULSO DE LA ENERGÍA</p>
+            <h2 class="section-headline">El pulso de un país cambió.</h2>
+            <p class="story-lead">
+              Compara la demanda de 2023 y 2024 mes a mes.
+            </p>
+            <div class="two-col">
+              <div>
+                <div class="visual chart-visual">
+                  <div class="viz-head mono">
+                    <span id="chart-title">Variación interanual / %</span>
+                  </div>
+                  <div
+                    class="canvas"
+                    id="chart-canvas"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Variación interanual de la demanda mensual"
+                    aria-describedby="chart-keyboard"
+                  ></div>
+                  <p id="chart-keyboard" class="sr-only">
+                    Usa las flechas izquierda y derecha para explorar y pulsa
+                    Enter para seleccionar un mes.
+                  </p>
+                  <p class="sr-only" id="chart-announcement" role="status"></p>
+                  <div class="viz-foot mono legend" id="chart-legend">
+                    <span
+                      ><i class="swatch yellow" aria-hidden="true"></i>2024 vs.
+                      2023</span
+                    >
+                    <span>0% · Sin cambio</span>
+                  </div>
+                </div>
+                <p class="caption" id="chart-scale">
+                  Variación frente al mismo mes de 2023.
+                </p>
+              </div>
+              <div class="controls">
+                <p class="eyebrow">01 / ELIGE UNA VARIABLE</p>
+                <div
+                  class="segmented"
+                  role="group"
+                  aria-label="Variable del gráfico"
+                >
+                  <button data-metric="demand" aria-pressed="false">
+                    Demanda GWh</button
+                  ><button data-metric="variation" aria-pressed="true">
+                    Variación %
+                  </button>
+                </div>
+                <p class="eyebrow compare-heading">02 / COMPARA DOS MESES</p>
+                <div class="compare-cards">
+                  <div class="compare-card">
+                    <label for="month-a">PERÍODO A</label
+                    ><select id="month-a"></select
+                    ><strong id="value-a">+5,58%</strong
+                    ><span id="detail-a">2024 vs. 2023</span>
+                  </div>
+                  <div class="compare-card">
+                    <label for="month-b">PERÍODO B</label
+                    ><select id="month-b"></select
+                    ><strong id="value-b">-23,69%</strong
+                    ><span id="detail-b">2024 vs. 2023</span>
+                  </div>
+                </div>
+                <p class="difference" id="comparison" aria-live="polite"></p>
+                <p class="caption">Elige dos meses para compararlos.</p>
+              </div>
+            </div>
+            <details class="method demand-table">
+              <summary>Ver los datos de los doce meses</summary>
+              <table>
+                <caption>
+                  Demanda mensual registrada por CENACE
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mes</th>
+                    <th scope="col">2023 (GWh)</th>
+                    <th scope="col">2024 (GWh)</th>
+                    <th scope="col">Variación</th>
+                  </tr>
+                </thead>
+                <tbody id="demand-rows"></tbody>
+              </table>
+            </details>
+          </section>
+          <div class="evidence">
+            <div>
+              <p class="eyebrow">ENERGÍA RACIONADA / 2024</p>
+              <strong>1.922,69 <small>GWh</small></strong>
+              <p class="caption">
+                Racionamientos por condiciones hidrológicas. CENACE, p. 87.
+              </p>
+            </div>
+            <div>
+              <p class="eyebrow">IMPACTO ECONÓMICO</p>
+              <strong class="evidence-money"
+                ><span>US$&nbsp;1.916</span> <small>millones</small></strong
+              >
+              <p class="caption">Empresas de mayor tamaño · BCE, p. 30.</p>
+            </div>
+          </div>
+        </div>
+        <div class="closing dark">
+          <div class="wrap">
+            <p class="eyebrow">DEL EMBALSE A LA RED</p>
+            <h2>¿Podemos depender menos del agua?</h2>
+            <p>
+              Cuando el agua aporta menos, la red se apoya en otras fuentes. En
+              la subestación, sus aportes forman parte del mismo sistema.
+            </p>
+            <a class="cta" href="#futuro"
+              >Seguir hacia la red <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="view dark" id="futuro" aria-labelledby="titulo-futuro">
+        <div class="chapter-track">
+          <div class="chapter-scene">
+            <div class="chapter-frames" aria-hidden="true">
+              <img
+                class="chapter-scene-image"
+                src="assets/recorrido/red.webp"
+                data-scene="red"
+                width="2048"
+                height="1143"
+                alt=""
+                loading="lazy"
+              />
+              <video class="chapter-film" data-src="assets/recorrido/red.mp4" preload="none" muted playsinline aria-hidden="true"></video>
+            </div>
+            <div class="wrap section-intro">
+              <p class="eyebrow">EN LA SUBESTACIÓN</p>
+              <h2 id="titulo-futuro" tabindex="-1">Volver a encender.</h2>
+              <p class="lead">
+                ¿Y si Ecuador contara con más alternativas energéticas? Explora
+                cuánto suministro podría recuperarse cuando baja el aporte del
+                agua.
+              </p>
+              <a class="cta chapter-exit" href="#simulacion"
+                >Probar la simulación <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <span class="chapter-scene-credit mono">RECREACIÓN 3D</span>
+          </div>
+        </div>
+        <div class="wrap">
+          <section
+            class="explore"
+            id="simulacion"
+            tabindex="-1"
+            aria-label="Simulación del suministro"
+          >
+            <p class="eyebrow accent">
+              AJUSTA LAS VARIABLES Y OBSERVA LA RESPUESTA
+            </p>
+            <div class="two-col">
+              <div>
+                <div class="visual">
+                  <div class="viz-head mono">
+                    <span>03 / RECONECTAR LA RED</span
+                    ><span class="accent">MODELO</span>
+                  </div>
+                  <div
+                    class="canvas"
+                    id="network-canvas"
+                    role="img"
+                    aria-label="Red de distribución simbólica que representa el suministro de referencia"
+                  ></div>
+                  <div class="viz-foot mono">
+                    <span id="network-count">84 / 100 NODOS ACTIVOS</span
+                    ><span class="accent">BASE 2024</span>
+                  </div>
+                </div>
+                <p class="caption">Simulación hipotética de la red.</p>
+              </div>
+              <div class="controls">
+                <label class="eyebrow" for="hydro"
+                  >01 / DISPONIBILIDAD HIDROELÉCTRICA</label
+                ><output class="control-value" id="hydro-value" for="hydro"
+                  >75%</output
+                ><input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="75"
+                  id="hydro"
+                />
+                <div class="ticks mono">
+                  <span>0%</span><span>50%</span><span>100%</span>
+                </div>
+                <p class="eyebrow compare-heading">
+                  02 / APORTE ADICIONAL DE OTRAS FUENTES
+                </p>
+                <div
+                  class="segmented"
+                  role="group"
+                  aria-label="Incremento relativo de otras fuentes"
+                >
+                  <button data-alt="0" aria-pressed="true">Base</button
+                  ><button data-alt="10" aria-pressed="false">+10%</button
+                  ><button data-alt="20" aria-pressed="false">+20%</button>
+                </div>
+                <p class="caption">Aumento relativo de otras fuentes.</p>
+                <div class="result">
+                  <p class="eyebrow">SUMINISTRO DISPONIBLE / VS. BASE 2024</p>
+                  <output class="result-value" id="supply" aria-live="polite"
+                    >83,8%</output
+                  >
+                  <p id="scenario-note" class="description"></p>
+                </div>
+              </div>
+            </div>
+            <p class="caption">
+              <a href="#fuentes">Metodología y límites del modelo</a>
+            </p>
+          </section>
+          <section
+            class="editorial-photo photo-loja"
+            aria-labelledby="photo-title-3"
+          >
+            <figure class="photo-figure">
+              <div class="photo-media">
+                <div class="photo-fallback" aria-hidden="true">
+                  <span class="mono">ARCHIVO VISUAL / 03</span
+                  ><strong>Instalación eólica cerca de Loja, 2014</strong
+                  ><span class="mono">Consulta el original en el enlace</span>
+                </div>
+                <img
+                  class="documentary-image"
+                  src="assets/images/loja.webp"
+                  alt="Aerogeneradores en las montañas de Loja, Ecuador."
+                  loading="lazy"
+                  decoding="async"
+                  width="912"
+                  height="603"
+                />
+              </div>
+              <figcaption class="caption">
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Loja-instalacion-eolica.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Loja, 2014 · Hmorisse</a
+                >
+                ·
+                <a
+                  href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank"
+                  rel="noopener"
+                  >CC BY-SA 4.0</a
+                >
+              </figcaption>
+            </figure>
+            <div class="photo-copy">
+              <p class="eyebrow">LAS ALTERNATIVAS</p>
+              <h2 id="photo-title-3">Más de una forma de generar.</h2>
+              <p>
+                La energía eólica es una de las alternativas que ya forman parte
+                de la generación ecuatoriana. Diversificar no elimina todos los
+                riesgos, pero abre otras posibilidades.
+              </p>
+              <a
+                class="photo-source mono"
+                href="https://commons.wikimedia.org/wiki/File:Loja-instalacion-eolica.png"
+                target="_blank"
+                rel="noopener"
+                >Ver fotografía original</a
+              >
+            </div>
+          </section>
+        </div>
+        <section
+          class="closing dark closing-actions"
+          aria-labelledby="closing-title"
+        >
+          <div class="closing-frames">
+            <img
+              class="closing-image"
+              src="assets/recorrido/red-luminarias.webp"
+              data-scene="cierre"
+              alt="Recreación de una subestación con luminarias encendidas al anochecer."
+              width="2048"
+              height="1143"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="wrap">
+            <h2 id="closing-title">
+              Qué podemos hacer antes del próximo corte.
+            </h2>
+            <ul class="closing-steps" role="list">
+              <li>
+                <h3>Personas</h3>
+                <p>Apaga las luces y los equipos que no estés usando.</p>
+              </li>
+              <li>
+                <h3>Comunidad</h3>
+                <p>
+                  Coordinen un punto de carga en un espacio comunitario con
+                  respaldo eléctrico.
+                </p>
+              </li>
+              <li>
+                <h3>País</h3>
+                <p>
+                  Diversificar la generación con fuentes que complementen la
+                  hidroeléctrica, como la solar y la eólica.
+                </p>
+              </li>
+            </ul>
+            <a class="cta" href="#impacto">Volver al inicio</a>
+          </div>
+        </section>
+        <footer class="chapter-footer wrap mono">
+          <span>14H. / ECUADOR 2024</span>
+        </footer>
+      </section>
+    </main>
+    <footer class="sources" id="fuentes">
+      <div class="wrap">
+        <details id="source-details">
+          <summary>
+            Fuentes, metodología y créditos <span aria-hidden="true"></span>
+          </summary>
+          <p>
+            Datos de referencia: CENACE, Informe Anual 2024 (pp. 45, 51, 87);
+            Banco Central del Ecuador, Apuntes de Economía n.º 77 (pp. 21–23,
+            30–31); cobertura de septiembre de El Universo. Los hitos no
+            constituyen una serie diaria. La simulación es hipotética.
+          </p>
+          <div class="source-links" id="source-links"></div>
+          <h3>Cómo leer los gráficos</h3>
+          <p>
+            Los hitos de la cronología corresponden a períodos y lugares
+            específicos. Cada edificio de la ciudad simboliza una de las 24
+            unidades de tiempo de un día.
+          </p>
+          <p>
+            En la represa, cada corriente muestra el aporte de una fuente frente
+            al suministro neto de 2024. El tramo vacío representa el déficit. El
+            deslizador ajusta la generación hidroeléctrica disponible; la
+            recreación del embalse sirve de contexto visual. Las turbinas
+            hidroeléctricas aprovechan el agua, las centrales termoeléctricas
+            emplean combustibles y calor, la generación no convencional reúne
+            otras tecnologías y las importaciones son compras de electricidad
+            fuera del país. CENACE, p. 45.
+          </p>
+          <p>
+            Las ondas de GWh pasan por los valores mensuales publicados para
+            2023 y 2024. La variación compara el mismo mes de ambos años; el 0%
+            indica una demanda igual. El gráfico mide demanda registrada. La
+            energía no suministrada se presenta como indicador aparte.
+          </p>
+          <p>
+            La cifra de impacto económico recoge las pérdidas estimadas para las
+            empresas de mayor tamaño consideradas por el BCE, p. 30.
+          </p>
+          <h3>Metodología y límites del modelo</h3>
+          <p>
+            S = 64,87 × H / 100 + 35,13 × (1 + A / 100). H es la disponibilidad
+            hidroeléctrica que comparten la represa y el simulador. A es el
+            incremento relativo de las otras fuentes e importaciones. S es el
+            porcentaje del suministro de referencia de 2024.
+          </p>
+          <p>
+            La simulación es un balance anual hipotético. Cada nodo equivale a
+            aproximadamente un punto porcentual de la base. La red se completa
+            al 100% y la cifra muestra los excedentes. El modelo se limita al
+            balance de suministro; la demanda futura, los costos, la capacidad y
+            las horas de apagón quedan fuera de su alcance.
+          </p>
+          <p>
+            Proyecto académico de Diseño Gráfico · Universidad del Azuay.
+            Referente visual:
+            <a href="https://leoburnett.com/" target="_blank" rel="noopener"
+              >Leo Burnett</a
+            >. <a href="data/datos.json" download>Dataset JSON</a> ·
+            <a
+              href="https://www.figma.com/design/FFagvn9kxkeXvnx0oNPZxh?node-id=16-99"
+              target="_blank"
+              rel="noopener"
+              >Diseño en Figma</a
+            >.
+          </p>
+          <p>
+            Fotografías de contexto:
+            <a href="https://commons.wikimedia.org/wiki/File:Quito_At_Night.jpg"
+              >Quito, szeke (2018)</a
+            >,
+            <a href="https://commons.wikimedia.org/wiki/File:Embalse_Mazar.jpg"
+              >Mazar, Jfbeltranr (2018)</a
+            >
+            y
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Loja-instalacion-eolica.png"
+              >Loja, Hmorisse (2014)</a
+            >. Las fotografías anteceden a la crisis de 2024. Las versiones del
+            sitio usan WebP, recorte y tratamiento monocromático. Los créditos y
+            las licencias figuran junto a cada imagen.
+          </p>
+          <p>
+            Las recreaciones del barrio, la represa y la subestación se
+            aportaron al proyecto. Los videos muestran el recorrido y la imagen
+            final de la subestación se proyecta sobre una malla 3D.
+          </p>
+          <p class="caption" id="engine-status">
+            Iniciando las visualizaciones…
+          </p>
+        </details>
+      </div>
+    </footer>
+    <noscript
+      >Esta experiencia requiere JavaScript para las visualizaciones y las seis
+      interacciones.</noscript
+    >
+  </body>
+</html>

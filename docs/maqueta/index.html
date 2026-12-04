@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Escena 3D de 14H</title>
+<style>html,body{margin:0;overflow:hidden;background:#101110}canvas{display:block}</style>
+<script type="module">
+  import { canvas, resize, render } from "../../assets/recorrido/escena.js";
+  document.body.append(canvas);
+  function fit() {
+    resize(innerWidth, innerHeight, 1, true);
+    render(progress, null, progress === 1 ? 1 : 0);
+  }
+  let progress = 0;
+  window.renderFrame = (value, capture = false) => {
+    progress = value;
+    render(progress, null, progress === 1 ? 1 : 0);
+    if (capture) return canvas.toDataURL("image/jpeg", 0.94).split(",")[1];
+  };
+  window.addEventListener("resize", fit);
+  fit();
+</script>
